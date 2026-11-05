@@ -499,7 +499,13 @@ window.addEventListener("keydown", (e) => {
           <i class="fa-solid fa-puzzle-piece"></i> 3. Ekstensi Python &amp; Interpreter
         </button>
         <button class="subtab-btn" onclick="switchSub(event,'sub-program')">
-          <i class="fa-solid fa-code"></i> 4. Program Pertama: Print &amp; Variabel
+          <i class="fa-solid fa-code"></i> 4. Print &amp; Variabel Dasar
+        </button>
+        <button class="subtab-btn" onclick="switchSub(event,'sub-tipedata')">
+          <i class="fa-solid fa-layer-group"></i> 5. Tipe Data Lanjutan (Bool, List, Tuple, Set)
+        </button>
+        <button class="subtab-btn" onclick="switchSub(event,'sub-operator')">
+          <i class="fa-solid fa-calculator"></i> 6. Operator Python Lengkap
         </button>
       </div>
 
@@ -963,8 +969,716 @@ window.addEventListener("keydown", (e) => {
             <i class="fa-solid fa-arrow-left"></i> Kembali ke Ekstensi
           </button>
           <div class="flex gap-2">
-            <button onclick="switchTabTo('simulasi')" class="inline-flex items-center gap-2 px-6 py-3 bg-brandGreen text-black font-extrabold rounded-xl hover:bg-green-400 transition text-sm">
-              <i class="fa-solid fa-terminal"></i> Buka Simulator Python <i class="fa-solid fa-arrow-right"></i>
+            <button onclick="switchSubTabTo('sub-tipedata')" class="inline-flex items-center gap-2 px-6 py-3 bg-sky-500 text-black font-bold rounded-xl hover:bg-sky-400 transition text-sm">
+              Lanjut ke Tipe Data Lanjutan (List, Tuple, Set, Bool) <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+      <!-- ===================================================================== -->
+      <!-- SUB 5: TIPE DATA LANJUTAN (BOOLEAN, LIST, TUPLE, SET) -->
+      <!-- ===================================================================== -->
+      <div id="sub-tipedata" class="subtab-panel space-y-6">
+        
+        <!-- HERO SUB 5 -->
+        <div class="bg-gradient-to-br from-purple-500/10 via-brandGray to-brandGray border border-purple-500/30 rounded-2xl p-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold mb-3">
+            <i class="fa-solid fa-layer-group"></i> Struktur Data Modern
+          </div>
+          <h2 class="text-2xl font-extrabold text-white mb-2">Tipe Data Lanjutan: Boolean &amp; Ragam Koleksi Data</h2>
+          <p class="text-textGray text-sm md:text-base leading-relaxed">
+            Sebelumnya kamu sudah mengenal <strong class="text-amber-300">str</strong> (teks), <strong class="text-emerald-400">int</strong> (angka bulat), dan <strong class="text-purple-300">float</strong> (angka desimal). Namun, di dunia nyata kita sering menghadapi kondisi <em class="text-white">ya/tidak</em> serta sekumpulan banyak data (seperti daftar nama siswa atau koleksi nilai). Mari kita kenali 4 tipe data sakti berikutnya!
+          </p>
+        </div>
+
+        <!-- 1. BOOLEAN (BOOL) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl shrink-0">
+              <i class="fa-solid fa-toggle-on"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold mb-1">
+                bool &bull; Boolean
+              </div>
+              <h3 class="text-lg font-bold text-white">1. Boolean (bool) — Saklar Logika Komputer</h3>
+              <p class="text-xs text-amber-300 font-bold uppercase tracking-wider">Hanya Mengenal Dua Nilai Mutlak: Benar atau Salah</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI RELATABLE SISWA -->
+          <div class="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-400"></i> Analogi Dunia Nyata: Saklar Lampu &amp; Presensi Kelas
+            </strong>
+            <p>
+              Bayangkan saklar lampu di kelasmu. Saklar tersebut hanya memiliki dua kondisi yang pasti: <strong>MENYALA</strong> atau <strong>MATI</strong>. Tidak ada kondisi "setengah menyala". Begitu pula saat guru memanggil presensi: status kehadiranmu hanya ada dua, yaitu <strong>HADIR (<code class="text-emerald-300">True</code>)</strong> atau <strong>TIDAK HADIR (<code class="text-rose-400">False</code>)</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs leading-relaxed">
+              <span class="text-slate-500"># Contoh Variabel Boolean di Python</span><br/>
+              sudah_mengerjakan_tugas = <span class="text-emerald-400 font-bold">True</span><br/>
+              remidial_diperlukan = <span class="text-rose-400 font-bold">False</span><br/>
+              siswa_terdaftar = <span class="text-emerald-400 font-bold">True</span><br/><br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Apakah tugas sudah selesai?"</span>, sudah_mengerjakan_tugas)<br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Tipe data variabel:"</span>, <span class="text-purple-400">type</span>(sudah_mengerjakan_tugas))
+            </div>
+            <div class="bg-black/80 rounded-xl p-4 border border-white/10 font-mono text-xs flex flex-col justify-between">
+              <div>
+                <span class="text-slate-500 block mb-1">🖥️ Output di Terminal VS Code:</span>
+                <span class="text-brandGreen block">Apakah tugas sudah selesai? True</span>
+                <span class="text-sky-300 block">Tipe data variabel: &lt;class 'bool'&gt;</span>
+              </div>
+              <div class="bg-white/5 p-2.5 rounded-lg border border-white/5 text-[11px] text-slate-300 mt-3 font-sans">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> <strong>Aturan Wajib:</strong> Di Python, penulisan <code class="text-emerald-300 font-mono">True</code> dan <code class="text-rose-300 font-mono">False</code> harus diawali huruf <strong>KAPITAL</strong> dan tanpa tanda kutip. Jika memakai kutip (<code class="text-amber-300 font-mono">"True"</code>), komputer menganggapnya teks biasa (<code class="text-amber-300 font-mono">str</code>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. LIST (LIST) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl shrink-0">
+              <i class="fa-solid fa-list-ol"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-mono text-[11px] font-bold mb-1">
+                list &bull; Kurung Siku [ ]
+              </div>
+              <h3 class="text-lg font-bold text-white">2. List (list) — Kotak Pensil Fleksibel Serbaguna</h3>
+              <p class="text-xs text-sky-400 font-bold uppercase tracking-wider">Berurutan, Menggunakan Indeks 0, dan Isinya Bebas Diubah (Mutable)</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI LIST -->
+          <div class="bg-sky-500/5 border border-sky-500/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-pencil text-sky-400"></i> Analogi Dunia Nyata: Kotak Pensil &amp; Keranjang Belanja Kantin
+            </strong>
+            <p>
+              Bayangkan kotak pensil transparanmu. Kamu bisa menaruh pulpen, penghapus, dan penggaris di dalamnya. Bila pulpenmu hilang, kamu bisa mengeluarkannya. Bila kamu beli spidol baru, kamu bisa memasukkannya ke dalam kotak pensil kapan pun. Kotak pensil tersebut sangat fleksibel! Di Python, wadah fleksibel ini dinamakan <strong>List</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs leading-relaxed">
+              <span class="text-slate-500"># 1. Mendefinisikan list teman sekelompok</span><br/>
+              kelompok = [<span class="text-amber-300">"Rian"</span>, <span class="text-amber-300">"Alya"</span>, <span class="text-amber-300">"Budi"</span>]<br/><br/>
+              <span class="text-slate-500"># 2. Mengakses item dengan indeks (Dimulai dari 0!)</span><br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Ketua kelompok (ke-0):"</span>, kelompok[<span class="text-emerald-400">0</span>])<br/><br/>
+              <span class="text-slate-500"># 3. Menambahkan anggota baru dengan .append()</span><br/>
+              kelompok.append(<span class="text-amber-300">"Siti"</span>)<br/><br/>
+              <span class="text-slate-500"># 4. Mengubah nama anggota</span><br/>
+              kelompok[<span class="text-emerald-400">2</span>] = <span class="text-amber-300">"Bambang"</span> <span class="text-slate-500"># Budi diganti Bambang</span><br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Daftar akhir anggota:"</span>, kelompok)
+            </div>
+            <div class="bg-black/80 rounded-xl p-4 border border-white/10 font-mono text-xs flex flex-col justify-between">
+              <div>
+                <span class="text-slate-500 block mb-1">🖥️ Output di Terminal VS Code:</span>
+                <span class="text-brandGreen block">Ketua kelompok (ke-0): Rian</span>
+                <span class="text-sky-300 block">Daftar akhir anggota: ['Rian', 'Alya', 'Bambang', 'Siti']</span>
+              </div>
+              <div class="bg-sky-500/10 p-3 rounded-lg border border-sky-500/20 text-[11px] text-slate-300 mt-3 font-sans leading-relaxed">
+                <strong class="text-sky-300 block mb-1">📌 Fitur Utama List:</strong>
+                &bull; <strong>Indeks Nol:</strong> Elemen ke-1 ada di <code class="text-amber-300 font-mono">[0]</code>, elemen ke-2 di <code class="text-amber-300 font-mono">[1]</code>.<br/>
+                &bull; <strong>Mutable:</strong> Datanya bisa ditambah, diganti, atau dihapus sewaktu program berjalan.<br/>
+                &bull; <strong>Boleh Duplikat:</strong> Diperbolehkan ada nama kembar di dalam list.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TUPLE (TUPLE) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl shrink-0">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono text-[11px] font-bold mb-1">
+                tuple &bull; Kurung Biasa ( )
+              </div>
+              <h3 class="text-lg font-bold text-white">3. Tuple (tuple) — Lemari Kaca Terkunci (Data Permanen)</h3>
+              <p class="text-xs text-purple-400 font-bold uppercase tracking-wider">Berurutan, Tapi Sekali Dibuat Tidak Bisa Diubah (Immutable)</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI TUPLE -->
+          <div class="bg-purple-500/5 border border-purple-500/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-id-card text-purple-400"></i> Analogi Dunia Nyata: Tanggal Lahir, NISN &amp; Koordinat GPS
+            </strong>
+            <p>
+              Tanggal lahirmu (<code class="text-amber-300">17, "Agustus", 2009</code>) atau koordinat letak gerbang sekolahmu adalah data yang bersifat permanen. Kamu tentu tidak ingin ada program yang sengaja atau tidak sengaja mengubah tanggal lahirmu. Ibarat benda bersejarah di dalam lemari kaca museum yang terkunci: kita bebas melihatnya kapan saja, namun <strong>dilarang keras mengubah atau mencoretnya</strong>!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs leading-relaxed">
+              <span class="text-slate-500"># 1. Membuat Tuple Koordinat SMAN 9 Yogyakarta</span><br/>
+              koordinat_sekolah = (<span class="text-purple-300">-7.7829</span>, <span class="text-purple-300">110.3745</span>)<br/>
+              lampu_lalu_lintas = (<span class="text-amber-300">"Merah"</span>, <span class="text-amber-300">"Kuning"</span>, <span class="text-amber-300">"Hijau"</span>)<br/><br/>
+              <span class="text-slate-500"># 2. Mengakses item dengan indeks tetap bisa!</span><br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Latitude :"</span>, koordinat_sekolah[<span class="text-emerald-400">0</span>])<br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Warna berhenti:"</span>, lampu_lalu_lintas[<span class="text-emerald-400">0</span>])<br/><br/>
+              <span class="text-slate-500"># 3. Apa yang terjadi jika kita paksa ubah?</span><br/>
+              <span class="text-slate-500"># lampu_lalu_lintas[0] = "Biru" --&gt; ERROR!</span>
+            </div>
+            <div class="bg-black/80 rounded-xl p-4 border border-white/10 font-mono text-xs flex flex-col justify-between">
+              <div>
+                <span class="text-slate-500 block mb-1">🖥️ Output di Terminal VS Code:</span>
+                <span class="text-brandGreen block">Latitude : -7.7829</span>
+                <span class="text-purple-300 block">Warna berhenti: Merah</span>
+              </div>
+              <div class="bg-rose-500/10 p-3 rounded-lg border border-rose-500/20 text-[11px] text-rose-300 mt-3 font-sans leading-relaxed">
+                <strong class="text-rose-400 block mb-1"><i class="fa-solid fa-shield-halved"></i> Perlindungan Immutable:</strong>
+                Jika kamu nekat mengetik <code class="font-mono text-amber-300">lampu[0] = "Biru"</code>, Python akan melindungi data tersebut dan memunculkan pesan error: <br/>
+                <span class="font-mono text-rose-300 text-[10px]">&gt;&gt; TypeError: 'tuple' object does not support item assignment</span>. Ini mencegah bug fatal!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SET (SET) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brandGreen/15 border border-brandGreen/30 flex items-center justify-center text-brandGreen text-2xl shrink-0">
+              <i class="fa-solid fa-shapes"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-brandGreen/20 text-brandGreen font-mono text-[11px] font-bold mb-1">
+                set &bull; Kurung Kurawal { }
+              </div>
+              <h3 class="text-lg font-bold text-white">4. Set (set) — Kantong Himpunan Unik Tanpa Duplikat</h3>
+              <p class="text-xs text-brandGreen font-bold uppercase tracking-wider">Tidak Berurutan (Tanpa Indeks) dan Otomatis Menghapus Data Ganda</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI SET -->
+          <div class="bg-brandGreen/5 border border-brandGreen/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-stamp text-brandGreen"></i> Analogi Dunia Nyata: Kartu Absensi RFID &amp; Koleksi Stiker
+            </strong>
+            <p>
+              Pernahkah kamu menempelkan kartu siswa ke mesin absensi gerbang sekolah secara berulang-ulang karena khawatir belum terbaca? Berapa kali pun kamu menempelkannya, namamu hanya dicatat <strong>1 kali hadir</strong> hari itu. Sistem otomatis membuang duplikatnya! Begitulah cara kerja <strong>Set</strong>: himpunan yang menjaga agar seluruh data di dalamnya selalu unik dan istimewa.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs leading-relaxed">
+              <span class="text-slate-500"># 1. Mendefinisikan set ekskul yang diminati</span><br/>
+              <span class="text-slate-500"># Perhatikan: 'Robotik' dan 'PMR' ditulis berulang!</span><br/>
+              ekskul_terpilih = {<span class="text-amber-300">"Robotik"</span>, <span class="text-amber-300">"PMR"</span>, <span class="text-amber-300">"Paskibra"</span>, <span class="text-amber-300">"Robotik"</span>, <span class="text-amber-300">"PMR"</span>}<br/><br/>
+              <span class="text-slate-500"># 2. Menampilkan isi set</span><br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Daftar ekskul unik:"</span>, ekskul_terpilih)<br/><br/>
+              <span class="text-slate-500"># 3. Mengecek keanggotaan dengan 'in'</span><br/>
+              ada_robotik = <span class="text-amber-300">"Robotik"</span> <span class="text-purple-400 font-bold">in</span> ekskul_terpilih<br/>
+              <span class="text-purple-400">print</span>(<span class="text-amber-300">"Apakah Robotik ada?"</span>, ada_robotik)
+            </div>
+            <div class="bg-black/80 rounded-xl p-4 border border-white/10 font-mono text-xs flex flex-col justify-between">
+              <div>
+                <span class="text-slate-500 block mb-1">🖥️ Output di Terminal VS Code:</span>
+                <span class="text-brandGreen block">Daftar ekskul unik: {'Robotik', 'Paskibra', 'PMR'}</span>
+                <span class="text-sky-300 block">Apakah Robotik ada? True</span>
+              </div>
+              <div class="bg-brandGreen/10 p-3 rounded-lg border border-brandGreen/20 text-[11px] text-slate-300 mt-3 font-sans leading-relaxed">
+                <strong class="text-brandGreen block mb-1">📌 Catatan Khusus Set:</strong>
+                &bull; <strong>Auto-Unique:</strong> Duplikat otomatis dilebur menjadi satu tanpa error.<br/>
+                &bull; <strong>Tanpa Indeks:</strong> Kamu <em>tidak bisa</em> mengetik <code class="font-mono text-amber-300">ekskul_terpilih[0]</code> karena urutan posisinya di memori acak.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL RANGKUMAN MASTER KOLEKSI DATA -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-sky-400"></i> Tabel Matriks Perbandingan Koleksi Data Python
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-white/5 text-slate-300 font-bold uppercase tracking-wider text-[11px]">
+                  <th class="p-3">Tipe Data</th>
+                  <th class="p-3">Simbol Wadah</th>
+                  <th class="p-3">Bisa Diubah? (Mutable)</th>
+                  <th class="p-3">Punya Indeks Urut?</th>
+                  <th class="p-3">Boleh Duplikat?</th>
+                  <th class="p-3">Analogi Siswa</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 font-sans text-slate-300">
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 font-mono font-bold text-sky-300">list</td>
+                  <td class="p-3 font-mono text-amber-300">[ 1, 2, 3 ]</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya (Mutable)</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya (Indeks 0, 1..)</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya Boleh</td>
+                  <td class="p-3">Kotak pensil / Daftar belanjaan kantin</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 font-mono font-bold text-purple-300">tuple</td>
+                  <td class="p-3 font-mono text-amber-300">( 1, 2, 3 )</td>
+                  <td class="p-3 text-rose-400 font-bold"><i class="fa-solid fa-xmark"></i> Tidak (Immutable)</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya (Indeks 0, 1..)</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya Boleh</td>
+                  <td class="p-3">Akta lahir / NISN / Koordinat GPS</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 font-mono font-bold text-brandGreen">set</td>
+                  <td class="p-3 font-mono text-amber-300">{ 1, 2, 3 }</td>
+                  <td class="p-3 text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> Ya (Bisa tambah/hapus)</td>
+                  <td class="p-3 text-rose-400 font-bold"><i class="fa-solid fa-xmark"></i> Tidak Ada Indeks</td>
+                  <td class="p-3 text-rose-400 font-bold"><i class="fa-solid fa-xmark"></i> Anti Duplikat</td>
+                  <td class="p-3">Stempel absensi / Kumpulan tagar unik</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 font-mono font-bold text-amber-300">bool</td>
+                  <td class="p-3 font-mono text-emerald-400">True / False</td>
+                  <td class="p-3 text-slate-400">Nilai Tunggal</td>
+                  <td class="p-3 text-slate-400">Nilai Tunggal</td>
+                  <td class="p-3 text-slate-400">Hanya 2 Status</td>
+                  <td class="p-3">Saklar lampu menyala/mati</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NAVIGASI STEP -->
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button onclick="switchSubTabTo('sub-program')" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-sm transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Print &amp; Variabel
+          </button>
+          <div class="flex gap-2">
+            <button onclick="switchSubTabTo('sub-operator')" class="inline-flex items-center gap-2 px-6 py-3 bg-sky-500 text-black font-bold rounded-xl hover:bg-sky-400 transition text-sm">
+              Lanjut ke Operator Python Lengkap <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- SUB 6: OPERATOR PYTHON LENGKAP -->
+      <!-- ===================================================================== -->
+      <div id="sub-operator" class="subtab-panel space-y-6">
+        
+        <!-- HERO SUB 6 -->
+        <div class="bg-gradient-to-br from-emerald-500/10 via-brandGray to-brandGray border border-emerald-500/30 rounded-2xl p-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-3">
+            <i class="fa-solid fa-calculator"></i> Mesin Logika Komputasi
+          </div>
+          <h2 class="text-2xl font-extrabold text-white mb-2">Empat Kategori Operator Penting dalam Python</h2>
+          <p class="text-textGray text-sm md:text-base leading-relaxed">
+            Jika variabel adalah <strong class="text-sky-300">bahan baku</strong> (angka, kata, atau daftar), maka <strong class="text-emerald-400">Operator</strong> adalah <em class="text-white">alat kerja / mesin pengolahnya</em>. Dengan operator, kamu bisa menghitung uang saku, membandingkan nilai kelulusan, hingga merangkai syarat logika yang rumit!
+          </p>
+        </div>
+
+        <!-- 1. OPERATOR ARITMATIKA -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl shrink-0">
+              <i class="fa-solid fa-plus-minus"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-mono text-[11px] font-bold mb-1">
+                Kategori 1 &bull; 7 Operator
+              </div>
+              <h3 class="text-lg font-bold text-white">1. Operator Aritmatika — Mesin Hitung Matematika Komputer</h3>
+              <p class="text-xs text-sky-400 font-bold uppercase tracking-wider">Simbol: +, -, *, /, %, **, //</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-textGray leading-relaxed">
+            Komputer adalah alat penghitung super cepat. Di Python, terdapat 7 simbol operasi matematika. Dua di antaranya (<code class="text-amber-300 font-mono">%</code> dan <code class="text-purple-300 font-mono">//</code>) adalah senjata rahasia programmer yang sangat unik!
+          </p>
+
+          <!-- TABEL ARITMATIKA -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-white/5 text-slate-300 font-bold text-[11px]">
+                  <th class="p-3">Operator</th>
+                  <th class="p-3">Nama Operasi</th>
+                  <th class="p-3">Contoh Ekspresi</th>
+                  <th class="p-3">Hasil</th>
+                  <th class="p-3">Penjelasan &amp; Analogi Siswa</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 font-mono text-slate-300 text-xs">
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-sky-400 font-bold text-base">+</td>
+                  <td class="p-3 font-sans font-semibold text-white">Penjumlahan</td>
+                  <td class="p-3 text-amber-300">10 + 5</td>
+                  <td class="p-3 text-emerald-400 font-bold">15</td>
+                  <td class="p-3 font-sans text-textGray">Menjumlahkan dua nilai angka.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-sky-400 font-bold text-base">-</td>
+                  <td class="p-3 font-sans font-semibold text-white">Pengurangan</td>
+                  <td class="p-3 text-amber-300">10 - 4</td>
+                  <td class="p-3 text-emerald-400 font-bold">6</td>
+                  <td class="p-3 font-sans text-textGray">Mengurangi nilai uang saku atau poin darah game.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-sky-400 font-bold text-base">*</td>
+                  <td class="p-3 font-sans font-semibold text-white">Perkalian</td>
+                  <td class="p-3 text-amber-300">4 * 5</td>
+                  <td class="p-3 text-emerald-400 font-bold">20</td>
+                  <td class="p-3 font-sans text-textGray">Menghitung total harga tiket (jumlah orang &times; harga).</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-sky-400 font-bold text-base">/</td>
+                  <td class="p-3 font-sans font-semibold text-white">Pembagian Riil</td>
+                  <td class="p-3 text-amber-300">10 / 2</td>
+                  <td class="p-3 text-emerald-400 font-bold">5.0</td>
+                  <td class="p-3 font-sans text-textGray">Hasil pembagian selalu tipe desimal (float), ada <code>.0</code>-nya!</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition bg-amber-500/5">
+                  <td class="p-3 text-amber-400 font-bold text-base">%</td>
+                  <td class="p-3 font-sans font-semibold text-amber-300">Modulus (Sisa Bagi)</td>
+                  <td class="p-3 text-amber-300">11 % 4</td>
+                  <td class="p-3 text-emerald-400 font-bold">3</td>
+                  <td class="p-3 font-sans text-textGray">
+                    <strong>Analogi Roti:</strong> 11 potong roti dibagi ke 4 anak, masing-masing dapat 2, bersisa <strong>3</strong> potong! Kerap dipakai untuk cek ganjil/genap (<code class="text-amber-300 font-mono">x % 2 == 0</code>).
+                  </td>
+                </tr>
+                <tr class="hover:bg-white/5 transition bg-purple-500/5">
+                  <td class="p-3 text-purple-400 font-bold text-base">**</td>
+                  <td class="p-3 font-sans font-semibold text-purple-300">Perpangkatan</td>
+                  <td class="p-3 text-amber-300">2 ** 3</td>
+                  <td class="p-3 text-emerald-400 font-bold">8</td>
+                  <td class="p-3 font-sans text-textGray">Bintang ganda artinya pangkat (2 pangkat 3 = 2 &times; 2 &times; 2 = 8). Bukan tanda ^!</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition bg-sky-500/5">
+                  <td class="p-3 text-sky-300 font-bold text-base">//</td>
+                  <td class="p-3 font-sans font-semibold text-sky-200">Floor Division</td>
+                  <td class="p-3 text-amber-300">11 // 4</td>
+                  <td class="p-3 text-emerald-400 font-bold">2</td>
+                  <td class="p-3 font-sans text-textGray">
+                    <strong>Pembagian Bulat ke Bawah:</strong> Pecahan desimalnya dibuang. Uang Rp 11.000 hanya cukup beli <strong>2</strong> porsi es teh seharga Rp 4.000.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- KODE CONTOH ARITMATIKA -->
+          <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs">
+            <span class="text-slate-500"># Uji Coba Operator Aritmatika di Terminal Python</span><br/>
+            uang_saku = <span class="text-emerald-400">25000</span><br/>
+            harga_bakso = <span class="text-emerald-400">8000</span><br/><br/>
+            porsi_dapat = uang_saku // harga_bakso <span class="text-slate-500"># 25000 // 8000 = 3 porsi</span><br/>
+            kembalian = uang_saku % harga_bakso   <span class="text-slate-500"># 25000 % 8000 = 1000 rupiah sisa</span><br/><br/>
+            <span class="text-purple-400">print</span>(<span class="text-amber-300">"Porsi bakso yang bisa dibeli:"</span>, porsi_dapat, <span class="text-amber-300">"mangkok"</span>)<br/>
+            <span class="text-purple-400">print</span>(<span class="text-amber-300">"Sisa uang kembalian         : Rp"</span>, kembalian)
+          </div>
+        </div>
+
+        <!-- 2. OPERATOR PENUGASAN (ASSIGNMENT) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl shrink-0">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold mb-1">
+                Kategori 2 &bull; 9 Operator
+              </div>
+              <h3 class="text-lg font-bold text-white">2. Operator Penugasan (Assignment) — Mengisi &amp; Memperbarui Toples</h3>
+              <p class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Simbol: =, +=, -=, *=, /=, //=, %=, **=, :=</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI PENUGASAN -->
+          <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-gamepad text-emerald-400"></i> Analogi Dunia Nyata: Poin Game &amp; Top Up Saldo E-Money
+            </strong>
+            <p>
+              Saat bermain game, koinmu bertambah 5 setiap kali menang. Alih-alih menulis kalimat panjang <code class="text-amber-300 font-mono">koin = koin + 5</code>, programmer menulis jalan pintas yang elegan: <code class="text-emerald-300 font-mono">koin += 5</code>! Begitu pula saat saldo e-money berkurang untuk bayar bus Trans Jogja: <code class="text-rose-300 font-mono">saldo -= 2000</code>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 bg-white/5 text-slate-300 font-bold text-[11px]">
+                    <th class="p-2.5">Simbol</th>
+                    <th class="p-2.5">Bentuk Singkat</th>
+                    <th class="p-2.5">Artinya Sama Dengan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 font-mono text-slate-300 text-xs">
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">=</td><td class="p-2.5">x = 10</td><td class="p-2.5 text-textGray">Isi toples x dengan 10</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">+=</td><td class="p-2.5">x += 5</td><td class="p-2.5 text-textGray">x = x + 5</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">-=</td><td class="p-2.5">x -= 3</td><td class="p-2.5 text-textGray">x = x - 3</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">*=</td><td class="p-2.5">x *= 2</td><td class="p-2.5 text-textGray">x = x * 2 (Double poin!)</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">/=</td><td class="p-2.5">x /= 2</td><td class="p-2.5 text-textGray">x = x / 2</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">//=</td><td class="p-2.5">x //= 3</td><td class="p-2.5 text-textGray">x = x // 3</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">%=</td><td class="p-2.5">x %= 4</td><td class="p-2.5 text-textGray">x = x % 4</td></tr>
+                  <tr><td class="p-2.5 text-emerald-400 font-bold">**=</td><td class="p-2.5">x **= 2</td><td class="p-2.5 text-textGray">x = x ** 2 (Kuadrat)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- SPECIAL: WALRUS OPERATOR := -->
+            <div class="bg-black/60 rounded-xl p-4 border border-emerald-500/30 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center gap-2 text-amber-300 font-bold text-xs mb-1">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Fitur Keren Modern: Walrus Operator <code>:=</code>
+                </div>
+                <p class="text-xs text-textGray leading-relaxed mb-2">
+                  Disebut <em>Walrus Operator</em> karena simbol titik dua dan sama dengan (<code class="text-amber-300 font-mono font-bold">:=</code>) menyerupai mata dan taring gading walrus!
+                </p>
+                <div class="bg-white/5 p-3 rounded-lg border border-white/5 text-[11px] text-slate-300 font-sans leading-relaxed">
+                  <strong>Analogi:</strong> <em>"Sambil menyelam minum air"</em> — kamu bisa memasukkan nilai ke dalam variabel <strong>sekaligus</strong> mengecek nilainya dalam satu baris instruksi!
+                </div>
+              </div>
+              <div class="bg-black/90 p-3 rounded-lg border border-white/10 font-mono text-[11px] leading-relaxed text-slate-300">
+                <span class="text-slate-500"># Membaca panjang kata sekaligus mencetak:</span><br/>
+                <span class="text-purple-400">if</span> (panjang := <span class="text-purple-400">len</span>(<span class="text-amber-300">"Informatika"</span>)) &gt; <span class="text-emerald-400">5</span>:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-400">print</span>(<span class="text-amber-300">"Kata panjang terdeteksi! Total:"</span>, panjang, <span class="text-amber-300">"huruf"</span>)<br/>
+                <span class="text-slate-500"># Output: Kata panjang terdeteksi! Total: 11 huruf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. OPERATOR PERBANDINGAN (RELASIONAL) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl shrink-0">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono text-[11px] font-bold mb-1">
+                Kategori 3 &bull; 6 Operator
+              </div>
+              <h3 class="text-lg font-bold text-white">3. Operator Perbandingan (Relasional) — Wasit Penguji Kebenaran</h3>
+              <p class="text-xs text-purple-400 font-bold uppercase tracking-wider">Simbol: ==, !=, &gt;, &lt;, &gt;=, &lt;=</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI WASIT -->
+          <div class="bg-purple-500/5 border border-purple-500/20 rounded-xl p-4 text-xs text-textGray leading-relaxed space-y-2">
+            <strong class="text-white text-sm block flex items-center gap-2">
+              <i class="fa-solid fa-whistle text-purple-400"></i> Analogi Dunia Nyata: Wasit Pertandingan &amp; Pintu Sensor Bioskop
+            </strong>
+            <p>
+              Operator ini bertindak seperti wasit pertandingan yang adil. Dia membandingkan nilai di sisi kiri dan sisi kanan, lalu meniup peluit dengan vonis mutlak: <strong>BENAR (<code class="text-emerald-400">True</code>)</strong> atau <strong>SALAH (<code class="text-rose-400">False</code>)</strong>. Hasil dari operator perbandingan selalu bertipe data <strong>Boolean</strong>!
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-white/5 text-slate-300 font-bold text-[11px]">
+                  <th class="p-3">Operator</th>
+                  <th class="p-3">Arti / Pertanyaan Wasit</th>
+                  <th class="p-3">Contoh Ekspresi</th>
+                  <th class="p-3">Hasil Vonis</th>
+                  <th class="p-3">Awas Jebakan Pemula!</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 font-mono text-slate-300 text-xs">
+                <tr class="hover:bg-white/5 transition bg-amber-500/5">
+                  <td class="p-3 text-amber-300 font-bold text-base">==</td>
+                  <td class="p-3 font-sans font-semibold text-white">Sama dengan persis?</td>
+                  <td class="p-3 text-sky-300">nilai_ujian == 100</td>
+                  <td class="p-3 text-emerald-400 font-bold">True / False</td>
+                  <td class="p-3 font-sans text-rose-300">
+                    <strong>PENTING:</strong> Jangan tertukar! Tanda satu (<code class="font-mono text-white">=</code>) untuk memasukkan nilai ke toples, tanda dua (<code class="font-mono text-white">==</code>) untuk bertanya apakah nilainya sama.
+                  </td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-purple-400 font-bold text-base">!=</td>
+                  <td class="p-3 font-sans font-semibold text-white">Tidak sama dengan?</td>
+                  <td class="p-3 text-sky-300">password != "rahasia"</td>
+                  <td class="p-3 text-emerald-400 font-bold">True</td>
+                  <td class="p-3 font-sans text-textGray">Bernilai True jika kedua pihak memang berlainan isi.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-purple-400 font-bold text-base">&gt;</td>
+                  <td class="p-3 font-sans font-semibold text-white">Lebih besar dari?</td>
+                  <td class="p-3 text-sky-300">umur &gt; 17</td>
+                  <td class="p-3 text-emerald-400 font-bold">False (jika 16)</td>
+                  <td class="p-3 font-sans text-textGray">Angka kiri harus melampaui angka kanan.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-purple-400 font-bold text-base">&lt;</td>
+                  <td class="p-3 font-sans font-semibold text-white">Lebih kecil dari?</td>
+                  <td class="p-3 text-sky-300">suhu &lt; 36.5</td>
+                  <td class="p-3 text-emerald-400 font-bold">True (jika 36.0)</td>
+                  <td class="p-3 font-sans text-textGray">Mendeteksi batas minimal suhu tubuh normal.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition bg-brandGreen/5">
+                  <td class="p-3 text-brandGreen font-bold text-base">&gt;=</td>
+                  <td class="p-3 font-sans font-semibold text-brandGreen">Lebih besar atau sama dengan?</td>
+                  <td class="p-3 text-sky-300">nilai &gt;= 75</td>
+                  <td class="p-3 text-emerald-400 font-bold">True (jika 75!)</td>
+                  <td class="p-3 font-sans text-textGray">
+                    <strong>Syarat Kelulusan KKTP:</strong> Angka 75 pas tetap dihitung LULUS (<code class="text-brandGreen font-mono">True</code>)!
+                  </td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-3 text-purple-400 font-bold text-base">&lt;=</td>
+                  <td class="p-3 font-sans font-semibold text-white">Lebih kecil atau sama dengan?</td>
+                  <td class="p-3 text-sky-300">jumlah_absen &lt;= 3</td>
+                  <td class="p-3 text-emerald-400 font-bold">True</td>
+                  <td class="p-3 font-sans text-textGray">Mengecek batas toleransi maksimal ketidakhadiran.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. OPERATOR LOGIKA (LOGICAL) -->
+        <div class="bg-brandGray border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl shrink-0">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold mb-1">
+                Kategori 4 &bull; 3 Operator Sakti
+              </div>
+              <h3 class="text-lg font-bold text-white">4. Operator Logika (Logical Operators) — Menghubungkan Banyak Syarat</h3>
+              <p class="text-xs text-amber-400 font-bold uppercase tracking-wider">Simbol: and, or, not</p>
+            </div>
+          </div>
+
+          <!-- ANALOGI 3 LOGIKA -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- KARTU AND -->
+            <div class="bg-black/50 border border-sky-500/30 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-sky-300 font-mono font-extrabold text-lg">and</span>
+                <span class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full font-bold">Keduanya Wajib!</span>
+              </div>
+              <h4 class="font-bold text-white text-xs">Syarat Wajib Dua-Duanya Terpenuhi</h4>
+              <p class="text-[11px] text-textGray leading-relaxed">
+                <strong>Analogi Orang Tua:</strong> <em>"Kamu boleh main game jika PR sudah selesai <strong>DAN</strong> tempat tidur sudah rapi."</em> Jika salah satu saja ingkar, hasilnya adalah <strong>False</strong>!
+              </p>
+              <div class="bg-black/80 p-2 rounded font-mono text-[11px] text-sky-200">
+                True and True &rarr; <span class="text-emerald-400 font-bold">True</span><br/>
+                True and False &rarr; <span class="text-rose-400 font-bold">False</span>
+              </div>
+            </div>
+
+            <!-- KARTU OR -->
+            <div class="bg-black/50 border border-brandGreen/30 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-brandGreen font-mono font-extrabold text-lg">or</span>
+                <span class="text-[10px] bg-brandGreen/20 text-brandGreen px-2 py-0.5 rounded-full font-bold">Cukup Salah Satu!</span>
+              </div>
+              <h4 class="font-bold text-white text-xs">Fleksibel: Salah Satu Benar Sudah Sah</h4>
+              <p class="text-[11px] text-textGray leading-relaxed">
+                <strong>Analogi Kasir Kantin:</strong> <em>"Pembayaran jajan bisa menggunakan Uang Tunai <strong>ATAU</strong> QRIS."</em> Punya salah satu saja sudah cukup untuk membeli jajan!
+              </p>
+              <div class="bg-black/80 p-2 rounded font-mono text-[11px] text-emerald-200">
+                True or False &rarr; <span class="text-emerald-400 font-bold">True</span><br/>
+                False or False &rarr; <span class="text-rose-400 font-bold">False</span>
+              </div>
+            </div>
+
+            <!-- KARTU NOT -->
+            <div class="bg-black/50 border border-rose-500/30 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-rose-400 font-mono font-extrabold text-lg">not</span>
+                <span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-bold">Pembalik Nilai</span>
+              </div>
+              <h4 class="font-bold text-white text-xs">Membalikkan Status Fakta</h4>
+              <p class="text-[11px] text-textGray leading-relaxed">
+                <strong>Analogi Saklar Inverter:</strong> Mengubah status benar menjadi salah, dan sebaliknya. <em>"Bukan hujan"</em> berarti cerah!
+              </p>
+              <div class="bg-black/80 p-2 rounded font-mono text-[11px] text-rose-200">
+                not True &rarr; <span class="text-rose-400 font-bold">False</span><br/>
+                not False &rarr; <span class="text-emerald-400 font-bold">True</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- KODE STUDI KASUS OPERATOR LOGIKA -->
+          <div class="bg-black/60 rounded-xl p-4 border border-white/10 font-mono text-xs leading-relaxed space-y-1">
+            <span class="text-slate-500"># Studi Kasus: Seleksi Siswa Masuk Tim Lomba Coding SMAN 9</span><br/>
+            nilai_informatika = <span class="text-emerald-400">88</span><br/>
+            presensi_kehadiran = <span class="text-emerald-400">95</span><br/>
+            rekomendasi_guru = <span class="text-emerald-400">True</span><br/><br/>
+            <span class="text-slate-500"># Syarat: Nilai &gt;= 80 AND Kehadiran &gt;= 90 AND Rekomendasi Guru Wajib Ada</span><br/>
+            lolos_seleksi = (nilai_informatika &gt;= <span class="text-emerald-400">80</span>) <span class="text-purple-400 font-bold">and</span> (presensi_kehadiran &gt;= <span class="text-emerald-400">90</span>) <span class="text-purple-400 font-bold">and</span> rekomendasi_guru<br/><br/>
+            <span class="text-purple-400">print</span>(<span class="text-amber-300">"Hasil kelulusan seleksi tim lomba:"</span>, lolos_seleksi)<br/>
+            <span class="text-slate-500"># Output: Hasil kelulusan seleksi tim lomba: True</span>
+          </div>
+        </div>
+
+        <!-- TANTANGAN KUIS INTERAKTIF: TEBAK LOGIKA CEPAT -->
+        <div class="bg-brandGray border border-purple-500/30 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-brain text-purple-400"></i> Uji Cepat Pemahamanmu (Tebak Hasil Operasi)
+            </h3>
+            <span class="text-[11px] text-textGray">Klik kartu untuk melihat pembahasan</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4 cursor-pointer hover:border-sky-400 transition" onclick="this.querySelector('.jawaban-box').classList.toggle('hidden')">
+              <div class="font-mono text-amber-300 font-bold mb-2">Teka-Teki 1: Aritmatika</div>
+              <p class="text-slate-300 mb-2">Berapa hasil dari kode berikut?<br/><code class="text-sky-300 font-mono">print(17 % 5 + 2 ** 3)</code></p>
+              <span class="text-[10px] text-sky-400 font-bold block mb-2">&bull; Klik untuk cek jawaban &bull;</span>
+              <div class="jawaban-box hidden bg-black/70 p-2.5 rounded border border-emerald-500/30 text-emerald-300 font-sans">
+                <strong>Jawaban: 10</strong><br/>
+                Pembahasan: <br/>
+                &bull; <code class="text-amber-300 font-mono">17 % 5 = 2</code> (karena 17 dibagi 5 sisa 2)<br/>
+                &bull; <code class="text-purple-300 font-mono">2 ** 3 = 8</code> (2 pangkat 3)<br/>
+                &bull; <code class="text-sky-300 font-mono">2 + 8 = 10</code>!
+              </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4 cursor-pointer hover:border-emerald-400 transition" onclick="this.querySelector('.jawaban-box').classList.toggle('hidden')">
+              <div class="font-mono text-brandGreen font-bold mb-2">Teka-Teki 2: Perbandingan</div>
+              <p class="text-slate-300 mb-2">Apa tipe data dan output kode ini?<br/><code class="text-sky-300 font-mono">print(5 * 2 == "10")</code></p>
+              <span class="text-[10px] text-emerald-400 font-bold block mb-2">&bull; Klik untuk cek jawaban &bull;</span>
+              <div class="jawaban-box hidden bg-black/70 p-2.5 rounded border border-emerald-500/30 text-emerald-300 font-sans">
+                <strong>Jawaban: False</strong><br/>
+                Pembahasan: <br/>
+                Sisi kiri adalah angka bulat <strong>10 (int)</strong>, sedangkan sisi kanan adalah teks bertanda petik <strong>"10" (str)</strong>. Di Python, angka dan teks tidak pernah sama!
+              </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4 cursor-pointer hover:border-purple-400 transition" onclick="this.querySelector('.jawaban-box').classList.toggle('hidden')">
+              <div class="font-mono text-purple-300 font-bold mb-2">Teka-Teki 3: Logika Kombinasi</div>
+              <p class="text-slate-300 mb-2">Benar atau Salah?<br/><code class="text-sky-300 font-mono">not (10 &gt; 5) or (3 &lt; 2)</code></p>
+              <span class="text-[10px] text-purple-400 font-bold block mb-2">&bull; Klik untuk cek jawaban &bull;</span>
+              <div class="jawaban-box hidden bg-black/70 p-2.5 rounded border border-emerald-500/30 text-emerald-300 font-sans">
+                <strong>Jawaban: False</strong><br/>
+                Pembahasan: <br/>
+                &bull; <code class="text-amber-300 font-mono">10 &gt; 5</code> adalah True, tapi ada <code class="text-rose-300 font-mono">not</code> sehingga jadi <strong>False</strong>.<br/>
+                &bull; <code class="text-purple-300 font-mono">3 &lt; 2</code> adalah <strong>False</strong>.<br/>
+                &bull; <code class="text-sky-300 font-mono">False or False</code> menghasilkan <strong>False</strong>!
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- NAVIGASI STEP -->
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button onclick="switchSubTabTo('sub-tipedata')" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-sm transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Tipe Data Lanjutan
+          </button>
+          <div class="flex gap-2">
+            <button onclick="switchTabTo('video')" class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl transition text-sm shadow-lg shadow-purple-600/20">
+              <i class="fa-solid fa-play"></i> Tonton Video Pembelajaran <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
         </div>
