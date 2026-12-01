@@ -131,6 +131,14 @@
             white-space: pre;
         }
 
+        code,
+        pre,
+        .font-mono,
+        .vscode-code {
+            font-variant-ligatures: none;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+
         .opt-card {
             display: flex;
             align-items: flex-start;
@@ -477,20 +485,23 @@
                             <div class="bg-black/40 border border-sky-500/30 rounded-2xl p-4">
                                 <div class="text-[11px] text-sky-400 font-bold uppercase">Bagian I: PG Sederhana</div>
                                 <div class="text-2xl font-extrabold text-white mt-1"><span id="res-pg-score">0</span>
-                                    <span class="text-xs text-textGray font-normal">/ 40</span></div>
+                                    <span class="text-xs text-textGray font-normal">/ 40</span>
+                                </div>
                                 <div class="text-[11px] text-textGray mt-0.5" id="res-pg-detail">0 dari 10 benar</div>
                             </div>
                             <div class="bg-black/40 border border-purple-500/30 rounded-2xl p-4">
                                 <div class="text-[11px] text-purple-400 font-bold uppercase">Bagian II: Benar-Salah
                                 </div>
                                 <div class="text-2xl font-extrabold text-white mt-1"><span id="res-bs-score">0</span>
-                                    <span class="text-xs text-textGray font-normal">/ 30</span></div>
+                                    <span class="text-xs text-textGray font-normal">/ 30</span>
+                                </div>
                                 <div class="text-[11px] text-textGray mt-0.5" id="res-bs-detail">0 dari 5 benar</div>
                             </div>
                             <div class="bg-black/40 border border-amber-500/30 rounded-2xl p-4">
                                 <div class="text-[11px] text-amber-400 font-bold uppercase">Bagian III: MCMA</div>
                                 <div class="text-2xl font-extrabold text-white mt-1"><span id="res-mcma-score">0</span>
-                                    <span class="text-xs text-textGray font-normal">/ 30</span></div>
+                                    <span class="text-xs text-textGray font-normal">/ 30</span>
+                                </div>
                                 <div class="text-[11px] text-textGray mt-0.5" id="res-mcma-detail">Skor parsial
                                     kumulatif</div>
                             </div>
@@ -1715,10 +1726,28 @@
                         ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold">Parsial (+${pts}/${q.points})</span>`
                         : `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[11px] font-bold">Salah (0/${q.points})</span>`;
 
-                const userAnsText = Array.isArray(ans)
-                    ? (ans.length > 0 ? ans.join(", ") : "Tidak dijawab")
-                    : (ans || "Tidak dijawab");
-                const keyText = Array.isArray(q.answer) ? q.answer.join(", ") : q.answer;
+                const letters = ["A", "B", "C", "D", "E"];
+                const formatAnswerDetail = (val, isUserMcma = false) => {
+                    if (Array.isArray(val)) {
+                        if (val.length === 0) return `<span class="italic text-slate-400">Tidak dijawab</span>`;
+                        return `<ul class="space-y-1.5 mt-1">` + val.map(lt => {
+                            const oIdx = letters.indexOf(lt);
+                            const oText = oIdx >= 0 ? q.options[oIdx] : "";
+                            const isRightItem = isUserMcma && q.answer.includes(lt);
+                            const itemBadge = isUserMcma
+                                ? (isRightItem ? `<span class="text-brandGreen mr-1">✓</span>` : `<span class="text-rose-400 mr-1">✗</span>`)
+                                : "";
+                            return `<li class="leading-relaxed">${itemBadge}<strong>${lt}.</strong> ${escapeHtml(oText)}</li>`;
+                        }).join("") + `</ul>`;
+                    }
+                    if (!val) return `<span class="italic text-slate-400">Tidak dijawab</span>`;
+                    const oIdx = letters.indexOf(val);
+                    const oText = oIdx >= 0 ? q.options[oIdx] : "";
+                    return `<div class="mt-1 leading-relaxed"><strong>${val}.</strong> ${escapeHtml(oText)}</div>`;
+                };
+
+                const userAnsHtml = formatAnswerDetail(ans, q.type === "mcma");
+                const keyAnsHtml = formatAnswerDetail(q.answer, false);
 
                 let visual = "";
                 if (q.visualHtml) visual += q.visualHtml;
@@ -1741,14 +1770,14 @@
         ${visual}
         <div class="text-xs sm:text-sm text-white leading-relaxed">${q.question}</div>
         ${stHtml}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div class="bg-black/40 border border-white/10 rounded-xl p-3">
-            <span class="text-textGray block mb-0.5">Jawaban Kamu:</span>
-            <strong class="${isFull ? 'text-brandGreen' : isPartial ? 'text-amber-300' : 'text-rose-400'}">${escapeHtml(userAnsText)}</strong>
+        <div class="grid grid-cols-1 ${!isFull ? 'md:grid-cols-2' : 'sm:grid-cols-2'} gap-2.5 text-xs">
+          <div class="bg-black/40 border ${isFull ? 'border-brandGreen/30' : 'border-rose-500/30'} rounded-xl p-3.5">
+            <span class="text-textGray font-semibold block">Jawaban Kamu:</span>
+            <div class="${isFull ? 'text-brandGreen' : isPartial ? 'text-amber-300' : 'text-rose-300'}">${userAnsHtml}</div>
           </div>
-          <div class="bg-black/40 border border-brandGreen/25 rounded-xl p-3">
-            <span class="text-textGray block mb-0.5">Kunci Jawaban Benar:</span>
-            <strong class="text-brandGreen">${escapeHtml(keyText)}</strong>
+          <div class="bg-black/40 border border-brandGreen/30 rounded-xl p-3.5">
+            <span class="text-textGray font-semibold block">Kunci Jawaban Benar:</span>
+            <div class="text-brandGreen">${keyAnsHtml}</div>
           </div>
         </div>
         <div class="bg-sky-500/10 border border-sky-500/25 rounded-xl p-3.5 text-xs text-sky-100 leading-relaxed">
